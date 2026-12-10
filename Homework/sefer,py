@@ -1,0 +1,32 @@
+from abc import ABC, abstractmethod
+
+class Notification(ABC):
+    @abstractmethod
+    def send(self, message):
+        pass
+
+class SMSNotification(Notification):
+    def send(self, message):
+        print(f"Sending SMS: {message}")
+
+class EmailNotification(Notification):
+    def send(self, message):
+        print(f"Sending Email: {message}")
+
+class AppNotification(Notification):
+    def send(self, message):
+        print(f"Sending App Notification: {message}")
+
+class PushNotification(Notification):
+    def send(self, message):
+        print(f"Sending Push Notification: {message}")
+
+notifications = [
+    SMSNotification(),
+    EmailNotification(),
+    AppNotification(),
+    PushNotification()
+]
+
+for notification in notifications:
+    notification.send("Your assignment is due soon")
