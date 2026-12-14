@@ -41,21 +41,34 @@ def update():
     total_label.config(text=f"Total: £{total:.2f}")
 
 def show():
-    if not expenses:
+    if len(expenses) == 0:
         result_label.config(text="No expenses yet.", fg="red")
         return
 
-    total = sum(x["amount"] for x in expenses)
+    total = sum(expense["amount"] for expense in expenses)
     average = total / len(expenses)
-    biggest = max(expenses, key=lambda x: x["amount"])
+    biggest = max(expenses, key=lambda expense: expense["amount"])
 
-    food = sum(x["amount"] for x in expenses if x["category"] == "Food")
-    games = sum(x["amount"] for x in expenses if x["category"] == "Games")
-    other = sum(x["amount"] for x in expenses if x["category"] == "Other")
+    food = 0
+    games = 0
+    other = 0
 
-    result_label.config(text=f"Total: £{total:.2f}\n" f"Average: £{average:.2f}\n"f"Most expensive: {biggest['name']} (£{biggest['amount']:.2f})\n"f"Food: £{food:.2f}\n" f"Games: £{games:.2f}\n" f"Other: £{other:.2f}",
-        fg="green"
-    )
+    for expense in expenses:
+        if expense["category"] == "Food":
+            food += expense["amount"]
+        elif expense["category"] == "Games":
+            games += expense["amount"]
+        else:
+            other += expense["amount"]
+
+    result = f"Total: £{total:.2f}\n"
+    result += f"Average: £{average:.2f}\n"
+    result += f"Most expensive: {biggest['name']}\n"
+    result += f"Food: £{food:.2f}\n"
+    result += f"Games: £{games:.2f}\n"
+    result += f"Other: £{other:.2f}"
+
+    result_label.config(text=result, fg="green")
 
 def reset():
     expenses.clear()
